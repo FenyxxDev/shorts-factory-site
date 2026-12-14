@@ -3,28 +3,361 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shorts Factory — Creator Video Publishing Tool</title>
+  <title>Shorts Factory Local — Short-Form Video Production & Publishing Suite</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <meta name="description" content="Shorts Factory Local is a desktop and cloud short-form video creation and publishing tool built for creators managing YouTube Shorts and TikTok channels." />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 48px auto; padding: 0 20px; line-height: 1.65; color: #0f172a; background: #f8fafc; }
-    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(15,23,42,0.05); }
-    h1 { margin-top: 0; color: #0f172a; }
-    a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    :root {
+      --bg: #0b0e17;
+      --surface: #121726;
+      --surface-2: #182035;
+      --border: #26314d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --pink: #ff2d55;
+      --cyan: #00f2ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .nav { margin-top: 24px; display: flex; gap: 20px; }
-    .badge { display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 14, 23, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, var(--pink), #ff5c7c); color: #fff; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+
+    .hero {
+      padding: 84px 0 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 52px 0 40px; }
+      .nav-links { display: none; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 242, 234, 0.1);
+      border: 1px solid rgba(0, 242, 234, 0.35);
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 46px;
+      line-height: 1.12;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .mock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .mock-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mock-head img { width: 44px; height: 44px; border-radius: 10px; }
+    .step-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .status-ok { color: #4ade80; font-weight: 700; font-size: 12px; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 32px; margin: 0 0 12px; }
+    .sec-sub { color: var(--muted); margin: 0 0 36px; max-width: 680px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 860px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
+    .step-num {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(255, 45, 85, 0.16);
+      color: var(--pink);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 10px 0 0; font-size: 14.5px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links { display: flex; gap: 20px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">Personal Creator Automation Tool</span>
-    <h1>Shorts Factory</h1>
-    <p><strong>Shorts Factory</strong> is an internal desktop and cloud automation tool built for creator-owned channels to generate, organize, and publish original short-form vertical videos (educational curiosities, 3D animated stories, and gaming news) to YouTube Shorts and TikTok using official APIs.</p>
-    <p>This tool is operated exclusively by its owner (Elmir Ramos Pimentel) for creator-owned accounts and uses official OAuth 2.0 flows (YouTube Data API v3 and TikTok Content Posting API).</p>
-    <div class="nav">
-      <a href="./terms.html">Terms of Service</a>
-      <a href="./privacy.html">Privacy Policy</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="Shorts Factory Local Icon" />
+        <span>Shorts Factory Local</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#faq">FAQ</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
     </div>
-    <p style="margin-top:28px;font-size:14px;color:#64748b;">Contact: elmirramospimentel@gmail.com</p>
-  </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <span class="pill">Desktop &amp; Cloud Creator Suite</span>
+        <h1>Create, render, and publish vertical short videos seamlessly.</h1>
+        <p class="lead">
+          <strong>Shorts Factory Local</strong> is a creator publishing application designed to automate scriptwriting, neural voiceovers, dynamic word-by-word captions, 9:16 FFmpeg rendering, and authorized publishing to TikTok and YouTube Shorts.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#workflow">Explore the Workflow</a>
+          <a class="btn btn-outline" href="./privacy.html">Privacy &amp; Data Policy</a>
+        </div>
+      </div>
+
+      <div class="mock-card">
+        <div class="mock-head">
+          <img src="./icon.png" alt="Shorts Factory Local Logo" />
+          <div>
+            <strong>Shorts Factory Local — Pipeline</strong><br />
+            <span style="color:var(--muted);font-size:13px;">Official OAuth 2.0 • 1080×1920 Vertical MP4</span>
+          </div>
+        </div>
+        <div class="step-item"><span>1. Script &amp; Metadata Engine</span><span class="status-ok">READY</span></div>
+        <div class="step-item"><span>2. Neural TTS &amp; Dynamic Captions</span><span class="status-ok">SYNCED</span></div>
+        <div class="step-item"><span>3. FFmpeg 9:16 Render + Audio Mix</span><span class="status-ok">1080p</span></div>
+        <div class="step-item"><span>4. TikTok Content Posting API</span><span class="status-ok">OAUTH 2.0</span></div>
+        <div class="step-item"><span>5. Zero-Retention Temp Cleanup</span><span class="status-ok">0 MB KEPT</span></div>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Built for Multi-Channel Short-Form Creators</h2>
+      <p class="sec-sub">Everything required to go from an idea or news feed to a rendered vertical video published directly to your authorized creator accounts.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Structured Script Generation</h3>
+          <p>Generates concise 60-second scripts in English, Portuguese, and Spanish for educational curiosities, multi-part stories, and daily gaming news.</p>
+        </div>
+        <div class="card">
+          <h3>Dynamic Word-Level Captions</h3>
+          <p>Automatically aligns word-by-word subtitles in high-contrast safe zones tailored for mobile vertical feeds on TikTok and YouTube Shorts.</p>
+        </div>
+        <div class="card">
+          <h3>Official TikTok API Integration</h3>
+          <p>Uses TikTok Login Kit (PKCE OAuth 2.0) and Content Posting API (Direct Post &amp; Inbox Drafts) with explicit creator consent and privacy controls.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Language Publishing</h3>
+          <p>Manage separate regional channels cleanly with dedicated per-channel OAuth tokens, localized captions, and independent schedules.</p>
+        </div>
+        <div class="card">
+          <h3>Ephemeral Zero-Retention Storage</h3>
+          <p>All intermediate audio, frames, and rendered MP4 files are created inside temporary directories and deleted immediately after upload completes.</p>
+        </div>
+        <div class="card">
+          <h3>Real-Time Creator Alerts</h3>
+          <p>Sends instant webhook notifications upon publication with direct video links, channel status, and weekly performance summaries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>How Shorts Factory Local Works</h2>
+      <p class="sec-sub">A transparent, owner-authorized 4-step workflow using official platform APIs.</p>
+      <div class="steps-grid">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Authorize Account</h3>
+          <p>Creator signs in via official TikTok Login Kit or Google OAuth 2.0 on desktop callback and grants explicit upload permissions.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Compose &amp; Render</h3>
+          <p>Generates original visuals, narration, background music mix, and 1080×1920 vertical MP4 with synced captions.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Direct Publish</h3>
+          <p>Uploads the MP4 via TikTok Content Posting API (<code>video.publish</code> / <code>video.upload</code>) or YouTube Data API v3.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Cleanup &amp; Track</h3>
+          <p>Deletes temporary files immediately and logs publication status and analytics for the creator.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <h2>Supported APIs &amp; Security Standards</h2>
+      <p class="sec-sub">Shorts Factory Local strictly adheres to official developer policies and security best practices.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>TikTok for Developers</h3>
+          <p>Integrates <strong>Login Kit</strong> (<code>user.info.basic</code>) and <strong>Content Posting API</strong> (<code>video.upload</code>, <code>video.publish</code>) with SHA-256 PKCE.</p>
+        </div>
+        <div class="card">
+          <h3>YouTube Data API v3</h3>
+          <p>Uses resumable uploads via <code>youtube.videos.insert</code> and read-only analytics summaries via <code>youtube.readonly</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Encrypted Token Handling</h3>
+          <p>OAuth credentials are never shared with third parties and can be revoked anytime from TikTok App Permissions or Google Account Security.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>Does Shorts Factory Local store or share user data with third parties?</summary>
+        <p>No. Shorts Factory Local is operated by the creator for creator-owned channels. OAuth tokens are stored privately and encrypted, and rendered media is deleted immediately after upload.</p>
+      </details>
+      <details>
+        <summary>How can an authorized creator revoke TikTok or YouTube access?</summary>
+        <p>Access can be revoked at any moment directly inside TikTok App Permissions or Google Account Security settings, which immediately invalidates stored tokens.</p>
+      </details>
+      <details>
+        <summary>How do I contact support or the app developer?</summary>
+        <p>You can reach the developer directly via email at <strong>elmirramospimentel@gmail.com</strong>.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="brand" style="font-size:16px;">
+        <img src="./icon.png" alt="Shorts Factory Local Icon" style="width:28px;height:28px;border-radius:7px;" />
+        <span>Shorts Factory Local &copy; 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:elmirramospimentel@gmail.com">Contact Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
